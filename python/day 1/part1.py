@@ -1,9 +1,17 @@
-data = open("in").read().splitlines()
-data = map(lambda x: -int(x[1:]) if "L" in x else int(x[1:]), data)
-sm = 50
-p = 0
-for d in data:
-    sm = (sm + d) % 100
-    if sm == 0:
-        p += 1
-print(p)
+from collections import Counter
+import heapq
+
+counts = Counter(int(x) for x in open("in").read().split())
+top3 = heapq.nlargest(3,counts.items(),key=lambda i:i[1])
+bottom3 = heapq.nsmallest(3,counts.items(),key=lambda i:i[1])
+
+total = 1
+for it in top3:
+    total *= it[0]
+
+total2 = 1
+for it in bottom3:
+    total2 *= it[0]
+
+print(total)
+print(total2)
